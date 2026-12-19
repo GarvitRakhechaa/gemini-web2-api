@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Secrets / local config — never commit these
+cookie.txt
+cookies.txt
+config.json
+*.cookie
+
+# Test artifacts
+test_image*.png
+*.log
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

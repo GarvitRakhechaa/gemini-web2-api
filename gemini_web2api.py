@@ -988,6 +988,15 @@ class GeminiHandler(BaseHTTPRequestHandler):
                 pass
             except Exception as e:
                 log(f"Stream error: {e}")
+                # Client ko adhoori stream pe atke na chhodna — error event + [DONE] bhejo
+                try:
+                    err = {"error": {"message": f"upstream error: {e}",
+                                     "type": "upstream_error"}}
+                    self.wfile.write(f"data: {json.dumps(err)}\n\n".encode())
+                    self.wfile.write(b"data: [DONE]\n\n")
+                    self.wfile.flush()
+                except Exception:
+                    pass
             return
 
         # Non-streaming (or tool calling which needs full response)

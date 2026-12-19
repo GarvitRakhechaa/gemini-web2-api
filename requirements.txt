@@ -1,0 +1,3 @@
+# Optional: enables real SSE streaming. Without it the server falls back
+# to non-streaming stdlib urllib requests.
+httpx>=0.27
