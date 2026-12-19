@@ -19,3 +19,5 @@ test_image*.png
 .DS_Store
 .vscode/
 .idea/
+
+*.patch

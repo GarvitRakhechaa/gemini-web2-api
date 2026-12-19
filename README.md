@@ -164,6 +164,23 @@ resp = client.chat.completions.create(
 Set the base URL to `http://localhost:8081/v1` (Codex uses `/v1/responses`,
 Gemini CLI uses `/v1beta`).
 
+### Interactive chat (terminal)
+
+```bash
+python chat.py                # Terminal 2, jab tak server Terminal 1 mein chal raha hai
+```
+
+Andar commands:
+
+| Command                   | Kaam                                   |
+| ------------------------- | -------------------------------------- |
+| `/image <url-or-path>`    | Agle message mein image jodo           |
+| `/clear`                  | Chat history reset                     |
+| `/quit`                   | Band karo                              |
+
+Image ke liye **http(s) URL ya local file path** — dono chalenge. Multi-turn
+context (history) bhi maintain hota hai.
+
 ## Models
 
 Model choice maps to Gemini's internal `MODE_CATEGORY` field; thinking depth
@@ -202,7 +219,9 @@ technical details and live-test results.
 
 ```bash
 python test_image_support.py   # 24 offline end-to-end tests (mocked network)
-python image_test.py path/to/image.png   # quick live test against a running server
+python smoke_test.py           # live test (server chalana zaroori hai)
+python smoke_test.py --image path/to/image.png   # live test + image input
+python image_test.py path/to/image.png           # sirf image test
 ```
 
 ## Limitations
